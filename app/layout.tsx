@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SplashScreen from "@/components/SplashScreen";
 import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -74,7 +75,11 @@ export default function RootLayout({
 
   <SplashScreen />
 
-  <div className="relative z-10">
+  
+
+<Navbar />
+
+<div className="relative z-10 pt-24">
   {children}
   <Footer />
 </div>
