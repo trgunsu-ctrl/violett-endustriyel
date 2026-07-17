@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   Phone,
   Mail,
@@ -5,6 +8,11 @@ import {
   MessageCircle,
 } from "lucide-react";
 export default function Iletisim() {
+  const [name, setName] = useState("");
+const [email, setEmail] = useState("");
+const [phone, setPhone] = useState("");
+const [message, setMessage] = useState("");
+const [loading, setLoading] = useState(false);
   return (
     <main className="min-h-screen bg-black py-24 text-white">
       <div className="max-w-7xl mx-auto px-8">
@@ -138,37 +146,79 @@ export default function Iletisim() {
 
             <div className="w-20 h-1 bg-fuchsia-500 rounded-full mb-10"></div>
 
-            <form className="space-y-5">
+            <form
+  className="space-y-5"
+  onSubmit={async (e) => {
+    e.preventDefault();
+
+    setLoading(true);
+
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        phone,
+        message,
+      }),
+    });
+
+    setLoading(false);
+
+    if (res.ok) {
+      alert("Mesajınız başarıyla gönderildi.");
+
+      setName("");
+      setEmail("");
+      setPhone("");
+      setMessage("");
+    } else {
+      alert("Mesaj gönderilemedi.");
+    }
+  }}
+>
 
               <input
-                type="text"
-                placeholder="Ad Soyad"
-                className="w-full bg-black border border-zinc-700 rounded-xl px-5 py-4 outline-none focus:border-fuchsia-500 transition"
-              />
+  type="text"
+  placeholder="Ad Soyad"
+  value={name}
+  onChange={(e) => setName(e.target.value)}
+  className="w-full bg-black border border-zinc-700 rounded-xl px-5 py-4 outline-none focus:border-fuchsia-500 transition"
+/>
+              
 
               <input
-                type="email"
-                placeholder="E-Posta"
-                className="w-full bg-black border border-zinc-700 rounded-xl px-5 py-4 outline-none focus:border-fuchsia-500 transition"
-              />
-
+  type="email"
+  placeholder="E-Posta"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  className="w-full bg-black border border-zinc-700 rounded-xl px-5 py-4 outline-none focus:border-fuchsia-500 transition"
+/>
               <input
-                type="tel"
-                placeholder="Telefon"
-                className="w-full bg-black border border-zinc-700 rounded-xl px-5 py-4 outline-none focus:border-fuchsia-500 transition"
-              />
+  type="tel"
+  placeholder="Telefon"
+  value={phone}
+  onChange={(e) => setPhone(e.target.value)}
+  className="w-full bg-black border border-zinc-700 rounded-xl px-5 py-4 outline-none focus:border-fuchsia-500 transition"
+/>
               <textarea
-                rows={6}
-                placeholder="Mesajınız"
-                className="w-full bg-black border border-zinc-700 rounded-xl px-5 py-4 outline-none focus:border-fuchsia-500 transition resize-none"
-              ></textarea>
+  rows={6}
+  placeholder="Mesajınız"
+  value={message}
+  onChange={(e) => setMessage(e.target.value)}
+  className="w-full bg-black border border-zinc-700 rounded-xl px-5 py-4 outline-none focus:border-fuchsia-500 transition resize-none"
+/>
 
               <button
-                type="submit"
-                className="w-full bg-fuchsia-600 hover:bg-fuchsia-700 transition py-4 rounded-xl font-bold"
-              >
-                Mesaj Gönder
-              </button>
+  type="submit"
+  disabled={loading}
+  className="w-full bg-fuchsia-600 hover:bg-fuchsia-700 transition py-4 rounded-xl font-bold disabled:opacity-50"
+>
+  {loading ? "Gönderiliyor..." : "Mesaj Gönder"}
+</button>
 
             </form>
 
