@@ -69,7 +69,12 @@ const [loading, setLoading] = useState(false);
                   >
                     0535 844 93 10
                   </a>
-
+<a
+  href="tel:+903224280114"
+  className="block text-gray-300 hover:text-fuchsia-500 transition"
+>
+  0322 428 01 14
+</a>
                 </div>
               </div>
 
