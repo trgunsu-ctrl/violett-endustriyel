@@ -185,8 +185,28 @@ export default function Iletisim() {
 
           <div className="w-20 h-1 bg-fuchsia-500 rounded-full mx-auto mb-8"></div>
 
-          <p className="text-gray-400 text-lg">
-            Google Haritalar konumumuz onaylandıktan sonra burada interaktif harita görüntülenecektir.
+          <<div className="overflow-hidden rounded-2xl border border-zinc-800">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3186.710306661615!2d35.239507176410974!3d36.992847556815455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15288724b5267e11%3A0x4512015887c5ca6c!2sViolett%20End%C3%BCstriyel%20Mutfak%20Ve%20Temizlik%20%C3%9Cr%C3%BCnleri!5e0!3m2!1str!2str!4v1784275919297!5m2!1str!2str"
+    width="100%"
+    height="450"
+    style={{ border: 0 }}
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+  />
+</div>
+
+<div className="mt-6 flex justify-center">
+  <a
+    href="https://maps.google.com/?q=Violett+End%C3%BCstriyel+Mutfak+Ve+Temizlik+%C3%9Cr%C3%BCnleri"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="bg-fuchsia-600 hover:bg-fuchsia-700 transition px-6 py-3 rounded-xl font-semibold"
+  >
+    Google Haritalar'da Aç
+  </a>
+</div>
           </p>
 
         </div>
